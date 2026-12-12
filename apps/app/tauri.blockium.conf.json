@@ -1,0 +1,32 @@
+{
+	"bundle": {
+		"createUpdaterArtifacts": true,
+		"targets": ["nsis"],
+		"windows": {
+			"nsis": {
+				"installMode": "currentUser",
+				"installerHooks": "./nsis/hooks.nsi",
+				"displayLanguageSelector": false
+			}
+		}
+	},
+	"build": {
+		"features": ["updater"]
+	},
+	"plugins": {
+		"updater": {
+			"endpoints": [
+				"https://blockium-web.pages.dev/api/launcher/update/{{target}}/{{arch}}/{{current_version}}"
+			],
+			"pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDJENjdCRDFGNTZDMThCQUYKUldTdmk4RldINzFuTFUwdHl3WTJYcU54YytCWkcrODZEcnY3c0NMZVgxUnRSN1picjRXMFNwZTIK",
+			"windows": {
+				"installMode": "quiet"
+			}
+		}
+	},
+	"app": {
+		"security": {
+			"capabilities": ["core", "plugins", "updater"]
+		}
+	}
+}
